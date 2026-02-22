@@ -1,0 +1,37 @@
+<div class="container mt-4">
+  <div class="card p-4 mb-4 shadow-sm">
+    <h4>{{ isEdit ? 'Edit Student' : 'Add New Student' }}</h4>
+    <div class="row g-3">
+      <div class="col-md-3"><input [(ngModel)]="currentStudent.fullName" class="form-control" placeholder="Full Name"></div>
+      <div class="col-md-3"><input [(ngModel)]="currentStudent.email" class="form-control" placeholder="Email"></div>
+      <div class="col-md-2"><input [(ngModel)]="currentStudent.dateOfBirth" type="date" class="form-control"></div>
+      <div class="col-md-2"><input [(ngModel)]="currentStudent.contactNumber" class="form-control" placeholder="Contact"></div>
+      <div class="col-md-2">
+        <button (click)="saveStudent()" class="btn btn-success w-100">{{ isEdit ? 'Save' : 'Add' }}</button>
+        <button *ngIf="isEdit" (click)="resetForm()" class="btn btn-secondary w-100 mt-1">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <table class="table table-hover border">
+    <thead class="table-dark">
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let s of students">
+        <td>{{ s.studentId }}</td>
+        <td>{{ s.fullName }}</td>
+        <td>{{ s.email }}</td>
+        <td>
+          <button (click)="editStudent(s)" class="btn btn-primary btn-sm me-2">Edit</button>
+          <button (click)="deleteStudent(s.studentId)" class="btn btn-danger btn-sm">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

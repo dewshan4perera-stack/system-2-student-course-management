@@ -1,0 +1,49 @@
+<div class="container mt-4">
+  <div class="card p-4 mb-4 shadow-sm border-primary">
+    <h4>{{ isEdit ? 'Edit Course' : 'Add New Course' }}</h4>
+    <div class="row g-3">
+      <div class="col-md-3">
+        <input [(ngModel)]="currentCourse.courseName" class="form-control" placeholder="Course Name">
+      </div>
+      <div class="col-md-3">
+        <input [(ngModel)]="currentCourse.description" class="form-control" placeholder="Description">
+      </div>
+      <div class="col-md-2">
+        <input [(ngModel)]="currentCourse.duration" class="form-control" placeholder="Duration (e.g. 6 Months)">
+      </div>
+      <div class="col-md-2">
+        <input [(ngModel)]="currentCourse.fee" type="number" class="form-control" placeholder="Fee">
+      </div>
+      <div class="col-md-2">
+        <button (click)="saveCourse()" class="btn btn-primary w-100">{{ isEdit ? 'Update' : 'Add' }}</button>
+        <button *ngIf="isEdit" (click)="resetForm()" class="btn btn-secondary w-100 mt-1">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <table class="table table-striped border shadow-sm">
+    <thead class="table-dark">
+      <tr>
+        <th>ID</th>
+        <th>Course Name</th>
+        <th>Description</th>
+        <th>Duration</th>
+        <th>Fee</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let c of courses">
+        <td>{{ c.courseId }}</td>
+        <td>{{ c.courseName }}</td>
+        <td>{{ c.description }}</td>
+        <td>{{ c.duration }}</td>
+        <td>{{ c.fee }}</td>        
+        <td>
+          <button (click)="editCourse(c)" class="btn btn-warning btn-sm me-2">Edit</button>
+          <button (click)="deleteCourse(c.courseId)" class="btn btn-danger btn-sm">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

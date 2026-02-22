@@ -1,0 +1,54 @@
+<div class="container mt-4">
+  <div class="card p-4 mb-4 shadow-sm border-success">
+    <h4>Enroll a Student</h4>
+    <div class="row g-3">
+      <div class="col-md-3">
+        <label>Select Student</label>
+        <select [(ngModel)]="currentEnrollment.student.studentId" class="form-control">
+          <option [ngValue]="null">Choose Student...</option>
+          <option *ngFor="let s of students" [value]="s.studentId">{{ s.fullName }}</option>
+        </select>
+      </div>
+
+      <div class="col-md-3">
+        <label>Select Course</label>
+        <select [(ngModel)]="currentEnrollment.course.courseId" class="form-control">
+          <option [ngValue]="null">Choose Course...</option>
+          <option *ngFor="let c of courses" [value]="c.courseId">{{ c.courseName }}</option>
+        </select>
+      </div>
+
+      <div class="col-md-3">
+        <label>Enrollment Date</label>
+        <input type="date" [(ngModel)]="currentEnrollment.enrollmentDate" class="form-control">
+      </div>
+
+      <div class="col-md-3 d-flex align-items-end">
+        <button (click)="saveEnrollment()" class="btn btn-success w-100">Enroll Student</button>
+      </div>
+    </div>
+  </div>
+
+  <table class="table table-bordered table-hover shadow-sm">
+    <thead class="table-dark">
+      <tr>
+        <th>ID</th>
+        <th>Student Name</th>
+        <th>Course Enrolled</th>
+        <th>Date</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let e of enrollments">
+        <td>{{ e.enrollmentId }}</td>
+        <td>{{ e.student.fullName }}</td>
+        <td>{{ e.course .courseName }}</td>
+        <td>{{ e.enrollmentDate }}</td>
+        <td>
+          <button (click)="deleteEnrollment(e.enrollmentId)" class="btn btn-danger btn-sm">Cancel Enrollment</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
