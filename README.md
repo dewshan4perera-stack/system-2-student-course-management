@@ -1,53 +1,103 @@
-Student-Course Management System (Spring Boot + Angular + MSSQL)
+# Student Course Management System
 
-Project Overview
-- Frontend: Angular
-- Backend: Spring Boot
-- Database: MSSQL
-- Features:
-  - Add, update, delete, and list students
-  - Add and list courses
-  - Enroll students in courses
-  - View enrolled courses for a student
+A full-stack Student Course Management System developed using Angular, Java, Spring Boot and Microsoft SQL Server as part of an academic assignment.
 
-Setup Instructions
+## Project Overview
 
-Database Setup (MSSQL)
+This application provides student and course management functionality, allowing users to manage student records, maintain course information and handle student course enrollments.
 
-1. Open SQL Server Management Studio (SSMS).
+This project represents an alternative implementation of the Student Course Management assignment using a different technology stack.
 
-2. Create a database named System2.
+## Features
 
-3. Hibernate will automatically create the tables (students, courses, enrollments) when the backend starts.
+- Add, update, delete and view student records.
+- Add and view available courses.
+- Enroll students in courses.
+- View courses enrolled by individual students.
 
-Backend
-1. Navigate to the backend directory.
+## Technologies Used
 
-	```bash
-	cd backend/system2
+**Frontend**
+- Angular
+- TypeScript
+- HTML
+- CSS
 
-2. Open src/main/resources/application.properties and update the MSSQL credentials.
+**Backend**
+- Java
+- Spring Boot
+- REST APIs
 
-3. Run the application. Use the VS Code "Run" button.
+**Database**
+- Microsoft SQL Server
 
-Frontend
-1. Navigate to the frontend directory.
+## Project Structure
 
-	cd frontend
+Project structure and source directories are organized into frontend and backend components.
 
-2. Install dependencies.
+## Installation and Setup
 
-	npm install
+### Prerequisites
 
-3. Start the development server.
+- Java JDK
+- Node.js and npm
+- Angular CLI
+- Microsoft SQL Server
+- Maven (if using Maven)
 
-	ng serve
+### Backend Setup
 
-4. Open browser at http://localhost:4200/
+Navigate to the backend directory and configure the database connection in the application's configuration file.
 
-Technologies Used
+For Spring Boot applications, this is commonly located at:
 
--Angular, TypeScript, Bootstrap
--Java, Spring Boot, Spring Data JPA
--Microsoft SQL Server (MSSQL)
--API RESTful Web Services
+```text
+src/main/resources/application.properties
+```
+
+Update the database connection details according to your local SQL Server configuration.
+
+Install dependencies and run the backend using the appropriate project build tool.
+
+For Maven projects:
+
+```bash
+mvn spring-boot:run
+```
+
+### Frontend Setup
+
+Navigate to the Angular frontend directory:
+
+```bash
+cd frontend
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
+ng serve
+```
+
+Open the application in your browser using the local address displayed in your terminal.
+
+## Learning Outcomes
+
+This project provided practical experience with:
+
+- Developing frontend applications using Angular.
+- Building backend applications using Java and Spring Boot.
+- Working with REST API communication.
+- Connecting applications to Microsoft SQL Server.
+- Understanding full-stack application architecture.
+- Exploring an alternative technology stack for application development.
+
+## Academic Project
+
+Developed as part of an academic assignment to practise full-stack application development.
